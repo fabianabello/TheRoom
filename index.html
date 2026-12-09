@@ -340,10 +340,11 @@ renderer.physicallyCorrectLights=true;
 const scene=new T.Scene();scene.background=new T.Color('#c8601e');
 const cam=new T.PerspectiveCamera(34,1,.1,100);
 
-scene.add(new T.HemisphereLight(0xffffff,0xb59f86,.8));
-const sun=new T.DirectionalLight(0xfff1dc,.85);sun.position.set(7,11,7);sun.castShadow=true;
-sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:30});sun.shadow.bias=-.0008;scene.add(sun);
-const win=new T.PointLight(0xdfe8ff,.35,12);win.position.set(-4.5,2.6,2.3);scene.add(win);
+scene.add(new T.HemisphereLight(0xffffff,0xd4b896,2.2));
+const sun=new T.DirectionalLight(0xfff8ee,2.4);sun.position.set(7,11,7);sun.castShadow=true;
+sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:30});sun.shadow.bias=-.0003;scene.add(sun);
+const win=new T.PointLight(0xdfe8ff,1.2,18);win.position.set(-4.5,2.6,2.3);scene.add(win);
+const fill=new T.PointLight(0xfff5e0,1.0,20);fill.position.set(0,3.5,0);scene.add(fill);
 
 const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
 const B=(w,h,d,m,x,y,z,p=scene)=>{const g=new T.Mesh(new T.BoxGeometry(w,h,d),m);g.position.set(x,y,z);g.castShadow=g.receiveShadow=true;p.add(g);return g};
