@@ -41,7 +41,6 @@ button{font:inherit}
 #cl1{animation:driftA 10s ease-in-out infinite alternate}
 #cl2{animation:driftB 13s ease-in-out infinite alternate}
 #cl3{animation:driftC 8s ease-in-out infinite alternate}
-
 @keyframes sparkle{0%,100%{opacity:.4;transform:scale(.8) rotate(0deg)}50%{opacity:1;transform:scale(1.4) rotate(45deg)}}
 #sp1{transform-box:fill-box;transform-origin:center;animation:sparkle 2.4s ease-in-out infinite}
 #sp2{transform-box:fill-box;transform-origin:center;animation:sparkle 2.4s ease-in-out infinite .9s}
@@ -61,7 +60,6 @@ button{font:inherit}
 .name3d{all:unset;position:fixed;left:0;top:0;z-index:6;cursor:pointer;background:#ff6b1a;color:#fff;font:600 14px "Inter Tight",sans-serif;padding:5px 12px;border-radius:30px;white-space:nowrap;box-shadow:0 4px 14px #0003;opacity:0;transition:opacity .4s}
 .name3d.on{opacity:1}
 body.open .name3d{opacity:0;pointer-events:none}
-
 .top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(3vw,16px);color:#fff;pointer-events:none}
 .top>*{pointer-events:auto}
 .top h1{font-size:clamp(26px,3vw,36px)}
@@ -95,41 +93,31 @@ body.open .dot{opacity:0;pointer-events:none}
 <linearGradient id="fcg" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="700" y2="0"><stop offset="0%" stop-color="#ffd080"/><stop offset="40%" stop-color="#ffffff"/><stop offset="60%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ffd080"/><animateTransform attributeName="gradientTransform" type="translate" from="-400 0" to="400 0" dur="2.8s" repeatCount="indefinite"/></linearGradient>
 <filter id="glw" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<!-- sky -->
 <rect width="1000" height="560" fill="url(#gsk)"/>
 <g id="cl1" fill="white" opacity=".88"><ellipse cx="118" cy="80" rx="70" ry="40"/><ellipse cx="78" cy="93" rx="46" ry="30"/><ellipse cx="162" cy="92" rx="46" ry="29"/></g>
 <g id="cl2" fill="white" opacity=".88"><ellipse cx="882" cy="64" rx="60" ry="36"/><ellipse cx="842" cy="76" rx="40" ry="26"/><ellipse cx="924" cy="74" rx="40" ry="26"/></g>
 <g id="cl3" fill="white" opacity=".88"><ellipse cx="500" cy="44" rx="42" ry="24"/><ellipse cx="466" cy="54" rx="30" ry="20"/><ellipse cx="534" cy="52" rx="30" ry="20"/></g>
-<!-- ground -->
 <rect x="0" y="446" width="1000" height="114" fill="url(#ggr)"/>
 <ellipse cx="500" cy="446" rx="620" ry="55" fill="#8ed448"/>
-<!-- path -->
 <path d="M415,560 L444,428 L556,428 L585,560Z" fill="#c8b870"/>
 <path d="M425,560 L452,440 L548,440 L575,560Z" fill="#d8c888" opacity=".7"/>
-<!-- LEFT WING -->
 <rect x="80" y="290" width="278" height="170" fill="#e8d8a8"/>
 <rect x="80" y="266" width="278" height="28" fill="#f4ecc8" rx="3"/>
 <rect x="80" y="455" width="278" height="12" fill="#c8b070"/>
-<!-- left windows -->
 <rect x="100" y="308" width="54" height="88" rx="5" fill="#78b8d0"/><rect x="100" y="308" width="54" height="88" rx="5" fill="none" stroke="#c89050" stroke-width="3"/><line x1="127" y1="308" x2="127" y2="396" stroke="#c89050" stroke-width="2"/><line x1="100" y1="352" x2="154" y2="352" stroke="#c89050" stroke-width="2"/>
 <rect x="172" y="308" width="54" height="88" rx="5" fill="#78b8d0"/><rect x="172" y="308" width="54" height="88" rx="5" fill="none" stroke="#c89050" stroke-width="3"/><line x1="199" y1="308" x2="199" y2="396" stroke="#c89050" stroke-width="2"/><line x1="172" y1="352" x2="226" y2="352" stroke="#c89050" stroke-width="2"/>
 <rect x="244" y="308" width="54" height="88" rx="5" fill="#78b8d0"/><rect x="244" y="308" width="54" height="88" rx="5" fill="none" stroke="#c89050" stroke-width="3"/><line x1="271" y1="308" x2="271" y2="396" stroke="#c89050" stroke-width="2"/><line x1="244" y1="352" x2="298" y2="352" stroke="#c89050" stroke-width="2"/>
-<!-- RIGHT WING -->
 <rect x="642" y="290" width="278" height="170" fill="#e8d8a8"/>
 <rect x="642" y="266" width="278" height="28" fill="#f4ecc8" rx="3"/>
 <rect x="642" y="455" width="278" height="12" fill="#c8b070"/>
-<!-- right windows -->
 <rect x="648" y="308" width="54" height="88" rx="5" fill="#78b8d0"/><rect x="648" y="308" width="54" height="88" rx="5" fill="none" stroke="#c89050" stroke-width="3"/><line x1="675" y1="308" x2="675" y2="396" stroke="#c89050" stroke-width="2"/><line x1="648" y1="352" x2="702" y2="352" stroke="#c89050" stroke-width="2"/>
 <rect x="720" y="308" width="54" height="88" rx="5" fill="#78b8d0"/><rect x="720" y="308" width="54" height="88" rx="5" fill="none" stroke="#c89050" stroke-width="3"/><line x1="747" y1="308" x2="747" y2="396" stroke="#c89050" stroke-width="2"/><line x1="720" y1="352" x2="774" y2="352" stroke="#c89050" stroke-width="2"/>
 <rect x="792" y="308" width="54" height="88" rx="5" fill="#78b8d0"/><rect x="792" y="308" width="54" height="88" rx="5" fill="none" stroke="#c89050" stroke-width="3"/><line x1="819" y1="308" x2="819" y2="396" stroke="#c89050" stroke-width="2"/><line x1="792" y1="352" x2="846" y2="352" stroke="#c89050" stroke-width="2"/>
-<!-- CENTRAL FACADE -->
 <path d="M295,467 L318,158 Q500,86 682,158 L705,467Z" fill="#ecd9a4"/>
 <path d="M295,467 L318,158 L330,162 L308,467Z" fill="#c8a850" opacity=".4"/>
 <path d="M705,467 L682,158 L670,162 L692,467Z" fill="#c8a850" opacity=".4"/>
-<!-- top cornice -->
 <path d="M316,166 Q500,92 684,166 L692,206 Q500,128 308,206Z" fill="#f6eeca"/>
 <path d="M310,210 Q500,144 690,210 L688,228 Q500,162 312,228Z" fill="#e8d890" opacity=".8"/>
-<!-- FORWARD COLLEGE banner -->
 <path d="M316,170 Q500,96 684,170 L680,214 Q500,138 320,214Z" fill="url(#bg)"/>
 <path d="M340,183 Q500,115 660,183" fill="none" stroke="#ffffff22" stroke-width="1.5"/>
 <text id="sp1" x="320" y="196" font-size="15" fill="#ffd080">✦</text>
@@ -137,61 +125,47 @@ body.open .dot{opacity:0;pointer-events:none}
 <text id="sp3" x="500" y="106" text-anchor="middle" font-size="12" fill="#ffd080" opacity=".7">✦</text>
 <text x="500" y="199" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-weight="800" font-size="30" fill="url(#fcg)" filter="url(#glw)" letter-spacing="4">FORWARD COLLEGE</text>
 <text x="500" y="213" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-weight="600" font-size="8.5" fill="#ffffffaa" letter-spacing="3">PRODUCT INNOVATION · EST. 2024</text>
-<!-- arch frame -->
 <path d="M422,467 L422,336 Q500,272 578,336 L578,467Z" fill="#b02810"/>
-<!-- arch inner dark (door recess) -->
 <path d="M434,467 L434,338 Q500,282 566,338 L566,467Z" fill="#7a3c18"/>
-<!-- columns -->
 <rect x="404" y="296" width="18" height="172" rx="9" fill="#f4ecc8"/><rect x="404" y="292" width="18" height="10" fill="#fffae0" rx="4"/>
 <rect x="446" y="292" width="16" height="176" rx="8" fill="#f4ecc8"/><rect x="446" y="288" width="16" height="10" fill="#fffae0" rx="4"/>
 <rect x="538" y="292" width="16" height="176" rx="8" fill="#f4ecc8"/><rect x="538" y="288" width="16" height="10" fill="#fffae0" rx="4"/>
 <rect x="578" y="296" width="18" height="172" rx="9" fill="#f4ecc8"/><rect x="578" y="292" width="18" height="10" fill="#fffae0" rx="4"/>
-<!-- steps -->
 <rect x="412" y="464" width="176" height="10" rx="2" fill="#d8c888"/>
 <rect x="400" y="472" width="200" height="9" rx="2" fill="#c8b870"/>
 <rect x="388" y="479" width="224" height="9" rx="2" fill="#b8a858"/>
-<!-- flags -->
 <rect x="171" y="216" width="5" height="56" fill="#8a6830"/><polygon points="176,216 220,230 176,244" fill="#c82010"/>
 <rect x="824" y="216" width="5" height="56" fill="#8a6830"/><polygon points="824,216 780,230 824,244" fill="#1848a8"/>
-<!-- LEFT TREE -->
 <rect x="32" y="374" width="22" height="88" rx="5" fill="#7a5020"/>
 <ellipse cx="43" cy="346" rx="50" ry="48" fill="#e07820"/>
 <ellipse cx="20" cy="366" rx="36" ry="34" fill="#c86010"/>
 <ellipse cx="66" cy="360" rx="38" ry="36" fill="#f08828"/>
 <ellipse cx="43" cy="328" rx="30" ry="28" fill="#f8982a"/>
-<!-- RIGHT TREE -->
 <rect x="946" y="374" width="22" height="88" rx="5" fill="#7a5020"/>
 <ellipse cx="957" cy="346" rx="50" ry="48" fill="#c8c020"/>
 <ellipse cx="934" cy="366" rx="36" ry="34" fill="#b0a818"/>
 <ellipse cx="980" cy="360" rx="38" ry="36" fill="#d8d028"/>
 <ellipse cx="957" cy="328" rx="30" ry="28" fill="#e8e030"/>
-<!-- bushes -->
 <ellipse cx="366" cy="458" rx="32" ry="20" fill="#5a9820"/><ellipse cx="344" cy="452" rx="22" ry="15" fill="#4a8010"/><ellipse cx="390" cy="452" rx="22" ry="15" fill="#68a828"/>
 <ellipse cx="634" cy="458" rx="32" ry="20" fill="#5a9820"/><ellipse cx="612" cy="452" rx="22" ry="15" fill="#4a8010"/><ellipse cx="656" cy="452" rx="22" ry="15" fill="#68a828"/>
-<!-- STUDENTS seated on steps -->
 <g transform="translate(355,474)"><circle cx="0" cy="-13" r="8" fill="#fff"/><rect x="-9" y="-5" width="18" height="16" rx="5" fill="#fff"/><rect x="-9" y="10" width="8" height="14" rx="3" fill="#fff"/><rect x="1" y="10" width="8" height="14" rx="3" fill="#fff"/></g>
 <g transform="translate(395,480)"><circle cx="0" cy="-13" r="8" fill="#fff"/><rect x="-9" y="-5" width="18" height="16" rx="5" fill="#fff"/><rect x="-9" y="10" width="8" height="14" rx="3" fill="#fff"/><rect x="1" y="10" width="8" height="14" rx="3" fill="#fff"/></g>
 <g transform="translate(600,480)"><circle cx="0" cy="-13" r="8" fill="#fff"/><rect x="-9" y="-5" width="18" height="16" rx="5" fill="#fff"/><rect x="-9" y="10" width="8" height="14" rx="3" fill="#fff"/><rect x="1" y="10" width="8" height="14" rx="3" fill="#fff"/></g>
 <g transform="translate(640,474)"><circle cx="0" cy="-13" r="8" fill="#fff"/><rect x="-9" y="-5" width="18" height="16" rx="5" fill="#fff"/><rect x="-9" y="10" width="8" height="14" rx="3" fill="#fff"/><rect x="1" y="10" width="8" height="14" rx="3" fill="#fff"/></g>
-<!-- INTERACTIVE DOOR -->
 <g id="fc-dframe">
-<!-- left door panel -->
 <g id="fc-dl">
 <path d="M434,467 L434,338 Q467,296 500,280 L500,467Z" fill="#9a5428"/>
 <rect x="440" y="344" width="56" height="56" fill="none" stroke="#ffffff18" stroke-width="1.5"/>
 <rect x="440" y="408" width="56" height="50" fill="none" stroke="#ffffff18" stroke-width="1.5"/>
 <rect id="hdl" x="486" y="366" width="7" height="22" rx="3" fill="#d4982a"/>
 </g>
-<!-- right door panel -->
 <g id="fc-dr">
 <path d="M500,280 Q533,296 566,338 L566,467 L500,467Z" fill="#884218"/>
 <rect x="504" y="344" width="56" height="56" fill="none" stroke="#ffffff18" stroke-width="1.5"/>
 <rect x="504" y="408" width="56" height="50" fill="none" stroke="#ffffff18" stroke-width="1.5"/>
 <rect id="hdr" x="507" y="366" width="7" height="22" rx="3" fill="#d4982a"/>
 </g>
-<!-- invisible click area -->
 <path d="M412,467 L412,286 Q500,236 588,286 L588,467Z" fill="transparent"/>
-<!-- click me prompt -->
 <g id="click-me" text-anchor="middle">
   <animateTransform attributeName="transform" type="translate" values="0,0;0,-7;0,0" dur=".9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4,0,0.2,1;0.4,0,0.2,1" keyTimes="0;0.5;1"/>
   <text x="500" y="256" text-anchor="middle" font-size="22" fill="#ffffff" stroke="#8a2010" stroke-width="3" stroke-linejoin="round" paint-order="stroke">↓</text>
@@ -261,7 +235,6 @@ body.open #dr{transform:none}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 
-/* ---------- content ---------- */
 const C=[
 {id:"mural",w:"The whole semester",n:"M",t:"Our mural",lab:"Our mural",
  p:["Eleven weeks of research, systems maps, personas, empathy maps, MoSCoW lists, prototypes and usability notes, all on one board. Each red tag starts a new stage."],img:1},
@@ -277,7 +250,7 @@ const C=[
 {id:"ch3",w:"Weeks 7–8",n:"04",t:"Exploring the digital side",lab:"Bootcamp laptop",
  p:["Honestly, the Digital Bootcamp was probably my favourite part of the whole semester. I had no idea going in that I would end up actually building things — like, real, working websites and interactive prototypes — and genuinely loving every second of it.","It introduced me to a side of product development I had never really explored before. I mean, I have always been comfortable using digital tools for creative work, but this was different. This was about thinking like a builder, not just a designer or a communicator.","What surprised me the most was how approachable it all felt. Using AI and no-code tools, we were actually able to bring ideas to life incredibly quickly. I remember thinking: I cannot believe I just made that. It felt like a superpower I did not know I had.","I actually built a 3D interactive project room (you are literally inside one right now), a full report page, and experimented with prototypes and layouts I never would have attempted before. Seeing something go from an idea in my head to something someone else could actually click through — that feeling is hard to describe.","That said, the bootcamp also made something really clear to me: having the tools does not automatically mean you are building something valuable. It is still so easy to get caught up in how cool something looks or how fun it was to make, and lose sight of whether it actually solves a real problem."],
  g:"During the reading week, I had the chance to sit with that tension — the gap between making something creative and making something genuinely useful. Moving forward, I really want to keep building and experimenting, but with that question always in the back of my mind: does this actually matter to the person using it?",gl:"Moving forward"},
-{id:"ch4",w:"Week 9",n:"05",t:"Learning that less can be more",lab:"The feature bin",
+{id:"ch4",w:"Week 9",n:"05",t:"Learning that less can be more",lab:"Trashed Ideas bin",
  p:["When exploring our community app and newsletter app concepts, there were many different features and possibilities we could consider. Something I learned through developing our value proposition and MVP specification was that including more features does not necessarily make a product better."],
  g:"I sometimes get excited about different ideas and want to incorporate as many of them as possible. However, learning about MVPs and prioritizing features helped me understand the importance of focusing on what is essential rather than trying to do everything at once.",gl:"What changed for me"},
 {id:"ch5",w:"Week 10",n:"06",t:"Seeing our product through someone else's eyes",lab:"Testing station",
@@ -287,11 +260,10 @@ const C=[
  p:["One of my biggest lessons this week was understanding that feedback should not be taken personally. When you dedicate time and effort to developing something, it can be difficult to accept that certain aspects might not work.","I also learned the difference between a usability problem and a value proposition problem. Someone might understand how to use our product perfectly but still not see a reason to use it."],
  g:"This made me realize that improving a product is not always about changing its appearance or adding features. Sometimes, it requires questioning the idea itself and being willing to change direction.",gl:"The bigger lesson"},
 {id:"end",w:"Overall",n:"R",t:"Overall personal reflection",lab:"My notebook",
- p:["Throughout the first 11 weeks of this course, I have learned a lot about the process of developing a product, but more importantly, about understanding the people we are developing it for. Coming from an advertising and marketing background, I naturally tend to focus on creativity, communication and the final outcome of a project. This course has pushed me to look beyond that and develop a more analytical approach.","So far, this course has helped me develop skills that go beyond product development. I have learned about the importance of adaptability, critical thinking, communication and being open to other people's perspectives.","I have also appreciated working with a group of people who think differently from me. Everyone brings different strengths, and I think some of our most valuable ideas come from combining those perspectives."],
- g:"Moving forward, I want to find a better balance between my creative and analytical skills. Rather than focusing so much on making the final outcome perfect, I want to appreciate the process, learn from mistakes and become more comfortable with the idea that changing direction is sometimes necessary to achieve a better result.",gl:"Moving forward"}
+ p:["These 11 weeks have genuinely changed the way I think. Coming from an advertising and marketing background, I have always been drawn to creativity and the final result — the thing that looks good, the idea that sounds exciting. This course pushed me to slow down and ask a harder question first: does it actually solve something real for someone?","Working alongside my partners was one of the best parts of the experience. Everyone thinks differently, and I found that our strongest ideas almost always came out of those moments where someone challenged an assumption or looked at the problem from a completely different angle. It made me a better collaborator and, honestly, a better listener.","Getting to do real field work — going out, talking to people, watching how they actually behave rather than just guessing — was grounding in a way I did not expect. Knowing that what we were building could genuinely make a difference to the community we live in gave everything a sense of purpose that a regular class project rarely has.","And the best thing this semester gave me? The ability to build. To take something that only existed in my head and turn it into something real — something you can click, navigate, show to someone. That feeling of making an idea tangible is something I will carry with me long after this course ends."],
+ g:"Moving forward, I want to keep that balance — between being creative and being critical, between loving the process and knowing when to change direction. I do not want to just make things that look good. I want to make things that actually matter.",gl:"Moving forward"}
 ];
 
-/* ---------- drawer ---------- */
 let cur=-1;
 const body=$('body');
 const show=i=>{
@@ -323,7 +295,6 @@ addEventListener('pointerup',()=>pan=null);
 sc.addEventListener('pointermove',e=>{if(pan){sc.scrollLeft=pan.l-(e.clientX-pan.x);sc.scrollTop=pan.t-(e.clientY-pan.y)}});
 sc.addEventListener('dragstart',e=>e.preventDefault());
 
-/* ---------- 3D ---------- */
 if(!window.THREE){$('nogl').style.display='grid';$('load').classList.add('out')}
 const T=window.THREE;
 let renderer;
@@ -356,7 +327,6 @@ const scrib=(g,x,y,w,n,lh,c='#0006')=>{g.strokeStyle=c;g.lineWidth=lh/5;g.lineCa
 const PAST=['#f6b8cb','#fbe98a','#9fe3d7','#c3e9a3','#cdbdf7','#ffc98f','#a9d4ff'];
 const sticky=(c,txt)=>tex(256,256,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='#0000000d';g.fillRect(0,0,w,40);if(txt){txt.split('\n').forEach((l,i)=>hand(g,l,20,90+i*52,48))}else scrib(g,24,80,200,4,38)});
 
-/* room */
 const plank=tex(512,512,(g,w,h)=>{for(let i=0;i<8;i++){const l=62+rnd()*10;g.fillStyle=`hsl(30,45%,${l}%)`;g.fillRect(0,i*64,w,64);g.fillStyle='#00000018';g.fillRect(0,i*64,w,2);for(let j=0;j<3;j++){g.fillRect(rnd()*w,i*64,2,64)}}});
 plank.wrapS=plank.wrapT=T.RepeatWrapping;plank.repeat.set(3,3);
 B(12,.3,10,M('#c99a6c',{map:plank}),0,-.15,0);
@@ -364,15 +334,12 @@ B(12.3,.5,10.3,M('#e9e5dd'),0,-.55,0);
 const wallM=M('#f1eee8');
 B(12,4.6,.25,wallM,0,2.3,-5.125);B(.25,4.6,10,wallM,-6.125,2.3,0);
 B(12,.18,.06,M('#2b2b33'),0,.09,-4.98);B(.06,.18,10,M('#2b2b33'),-5.98,.09,0);
-/* window */
 const skyCv=document.createElement('canvas');skyCv.width=512;skyCv.height=512;const g=skyCv.getContext('2d');{const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#87ceeb');gr.addColorStop(1,'#dff0fb');g.fillStyle=gr;g.fillRect(0,0,512,512);g.fillStyle='rgba(255,255,255,0.9)';[[60,70,36],[110,55,24],[160,78,18]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()})}const sky=new T.CanvasTexture(skyCv);sky.encoding=T.sRGBEncoding;sky.anisotropy=4;const etImg=new Image();etImg.onload=()=>{const sc=skyCv.getContext('2d');sc.globalCompositeOperation='multiply';sc.drawImage(etImg,200,20,290,480);sc.globalCompositeOperation='source-over';sky.needsUpdate=true};etImg.src='eiffel.png';
 const wp=P(2.2,1.7,sky,-5.99,2.6,2.4,scene,{emissive:'#ffffff',emissiveIntensity:.35,emissiveMap:sky});wp.rotation.y=Math.PI/2;
 const fr=M('#ffffff');B(.12,1.9,.1,fr,-5.95,2.6,1.25);B(.12,1.9,.1,fr,-5.95,2.6,3.55);B(.12,.1,2.4,fr,-5.95,3.5,2.4);B(.16,.12,2.5,fr,-5.92,1.72,2.4);B(.1,1.7,.05,fr,-5.96,2.6,2.4);
-/* clock */
 const clk=new T.Mesh(new T.CylinderGeometry(.32,.32,.06,32),[M('#2b2b33'),M('#fff',{map:tex(128,128,(g)=>{g.fillStyle='#fff';g.fillRect(0,0,128,128);g.strokeStyle='#222';g.lineWidth=6;g.beginPath();g.moveTo(64,64);g.lineTo(64,26);g.moveTo(64,64);g.lineTo(92,74);g.stroke()})}),M('#2b2b33')]);
 clk.rotation.x=Math.PI/2;clk.position.set(.9,3.85,-4.97);scene.add(clk);
 
-/* helpers */
 const desk=(x,z,ry,p=scene)=>{const g=new T.Group();B(2.2,.08,1.1,M('#d9b48a'),0,.76,0,g);const lm=M('#3a3a44',{metalness:.4,roughness:.5});[[-1,-.46],[1,-.46],[-1,.46],[1,.46]].forEach(([a,b])=>B(.06,.74,.06,lm,a,.37,b,g));g.position.set(x,0,z);g.rotation.y=ry;p.add(g);return g};
 const chair=(x,z,ry,c,tilt=0)=>{const g=new T.Group();const m=M(c);B(.48,.05,.48,m,0,.46,0,g);B(.48,.48,.05,m,0,.72,-.22,g);const lm=M('#3a3a44');[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]].forEach(([a,b])=>B(.04,.46,.04,lm,a,.23,b,g));g.position.set(x,0,z);g.rotation.set(0,ry,tilt);scene.add(g);return g};
 const laptop=(p,x,y,z,ry,t)=>{const g=new T.Group();const gm=M('#b9bcc6',{metalness:.5,roughness:.4});B(.72,.03,.5,gm,0,0,0,g);const s=new T.Group();B(.72,.48,.02,gm,0,.24,0,s);P(.66,.42,t,0,.24,.012,s,{emissive:'#fff',emissiveMap:t,emissiveIntensity:.55});s.position.z=-.24;s.rotation.x=-.28;g.add(s);g.position.set(x,y,z);g.rotation.y=ry;p.add(g);return g};
@@ -382,11 +349,9 @@ const mug=(x,y,z,c,p=scene)=>{const m=new T.Mesh(new T.CylinderGeometry(.08,.07,
 const item=(id,g,a,r=5.5)=>{g.userData.id=id;scene.add(g);items[C.findIndex(c=>c.id===id)]={g,a:new T.Vector3(...a),r,base:g.position.y}};
 
 const build=mural=>{
-/* MURAL poster */
 {const g=new T.Group();B(2.9,2.98,.05,M('#ffffff'),0,0,0,g);P(2.7,2.78,mural,0,0,.03,g);
  const tp=M('#f3e9b8',{transparent:true,opacity:.85});[[-1.3,1.36],[1.3,1.36],[-1.3,-1.36],[1.3,-1.36]].forEach(([a,b],i)=>{const t=B(.36,.12,.01,tp,a,b,.04,g);t.rotation.z=i%2?.6:-.6});
  g.position.set(-2.4,2.55,-4.95);item('mural',g,[-2.4,2.3,-4.6],6.2)}
-/* ch0 whiteboard */
 {const g=new T.Group();B(3.3,1.9,.06,M('#c9ccd4',{metalness:.3}),0,0,0,g);
  const t=tex(1024,580,(g2,w,h)=>{g2.fillStyle='#fdfdfd';g2.fillRect(0,0,w,h);g2.strokeStyle='#2f3bff';g2.lineWidth=5;g2.beginPath();g2.moveTo(w/2,40);g2.lineTo(w/2,h-40);g2.stroke();
   hand(g2,'PROBLEM space',70,90,72,'#2f3bff');hand(g2,'solution space',w/2+60,90,72,'#d6336c');
@@ -397,9 +362,7 @@ const build=mural=>{
  P(3.16,1.78,t,0,0,.035,g);B(3.2,.05,.14,M('#9aa0ad'),0,-.97,.06,g);
  const mk=new T.Mesh(new T.CylinderGeometry(.025,.025,.2,10),M('#2f3bff'));mk.rotation.z=Math.PI/2;mk.position.set(.8,-.93,.08);g.add(mk);
  g.position.set(2.5,2.45,-4.95);item('ch0',g,[2.5,2.3,-4.6],5.8)}
-/* stickies around wall */
 for(let i=0;i<9;i++){const s=P(.32,.32,sticky(PAST[i%7]),-.5+rnd()*.3+(i%3)*.42,2.55+Math.floor(i/3)*.36+rnd()*.05,-4.98);s.rotation.z=(rnd()-.5)*.3}
-/* ch2 pinboard on left wall */
 {const g=new T.Group();const cork=tex(256,256,(g2,w,h)=>{g2.fillStyle='#c79a63';g2.fillRect(0,0,w,h);for(let i=0;i<1400;i++){g2.fillStyle=rnd()>.5?'#b0844f':'#d9ad74';g2.fillRect(rnd()*w,rnd()*h,2,2)}});
  B(.06,1.9,3.2,M('#8b6a45'),0,0,0,g);const cp=P(3.05,1.75,cork,.035,0,0,g);cp.rotation.y=Math.PI/2;
  const persona=(nm,c)=>tex(300,400,(g2,w,h)=>{g2.fillStyle='#fff';g2.fillRect(0,0,w,h);g2.fillStyle=c;g2.fillRect(0,0,w,110);g2.fillStyle='#fff';g2.beginPath();g2.arc(w/2,110,52,0,7);g2.fill();g2.fillStyle=c;g2.beginPath();g2.arc(w/2,100,22,0,7);g2.fill();g2.beginPath();g2.arc(w/2,150,34,Math.PI,0);g2.fill();hand(g2,nm,30,220,48);scrib(g2,30,260,240,4,30)});
@@ -407,7 +370,6 @@ for(let i=0;i<9;i++){const s=P(.32,.32,sticky(PAST[i%7]),-.5+rnd()*.3+(i%3)*.42,
  for(let i=0;i<8;i++){const m=P(.28,.28,sticky(PAST[(i+2)%7],i===0?'HMW\nfind\nevents?':i===3?'feels\nlonely':''),.05,-.6+(i%2)*.06,-1.3+i*.34,g);m.rotation.set(0,Math.PI/2,(rnd()-.5)*.4)}
  const pin=M('#e03131');for(let i=0;i<6;i++){const s=new T.Mesh(new T.SphereGeometry(.025,8,8),pin);s.position.set(.07,.55-(i%2)*.85,-1+i*.4);g.add(s)}
  g.position.set(-5.97,2.4,-1.8);item('ch2',g,[-5.4,2.2,-1.8],5.6)}
-/* ch1 interview desk */
 {const g=new T.Group();desk(0,0,0,g);
  const cl=tex(256,340,(g2,w,h)=>{g2.fillStyle='#fff';g2.fillRect(0,0,w,h);hand(g2,'Interview guide',16,44,36,'#2f3bff');['Tell me about the last','time you went to an event…','What made it hard?','(no leading questions!)'].forEach((l,i)=>hand(g2,l,16,100+i*50,28,i===3?'#d6336c':'#222',500))});
  B(.42,.02,.56,M('#8a5a2b'),-.35,.81,.05,g);flat(.38,.5,cl,-.35,.825,.08,.1,g);
@@ -415,7 +377,6 @@ for(let i=0;i<9;i++){const s=P(.32,.32,sticky(PAST[i%7]),-.5+rnd()*.3+(i%3)*.42,
  mug(.75,.8,-.3,'#2f3bff',g);mug(-.85,.8,-.35,'#f6b8cb',g);
  g.position.set(-2.4,0,-1.6);item('ch1',g,[-2.4,.9,-1.6],5.2)}
 chair(-2.4,-2.45,0,'#2f3bff');chair(-2.4,-.7,Math.PI,'#f6b8cb');
-/* ch3 bootcamp laptop desk */
 {const g=new T.Group();desk(0,0,0,g);
  const scr=tex(512,320,(g2,w,h)=>{g2.fillStyle='#16161c';g2.fillRect(0,0,w,h);g2.fillStyle='#2a2a35';g2.fillRect(0,0,110,h);[0,1,2,3,4].forEach(i=>{g2.fillStyle=i===1?'#2f3bff':'#3a3a48';g2.fillRect(14,30+i*44,82,28)});
   g2.fillStyle='#fff';g2.fillRect(150,30,210,260);g2.fillStyle='#e6e2ff';g2.fillRect(166,50,178,70);g2.fillStyle='#f6b8cb';g2.fillRect(166,134,178,40);g2.fillStyle='#9fe3d7';g2.fillRect(166,186,178,40);g2.fillStyle='#2f3bff';g2.fillRect(166,240,178,32);
@@ -425,7 +386,6 @@ chair(-2.4,-2.45,0,'#2f3bff');chair(-2.4,-.7,Math.PI,'#f6b8cb');
  mug(.8,.8,-.25,'#ffffff',g);
  g.position.set(2.3,0,-1.8);item('ch3',g,[2.3,.9,-1.8],5.2)}
 chair(2.3,-.95,Math.PI+.25,'#9fe3d7');
-/* ch4 the feature bin */
 {const g=new T.Group();const bm=M('#3a3a44',{metalness:.5,roughness:.45,side:T.DoubleSide});
  const bin=new T.Mesh(new T.CylinderGeometry(.36,.28,.7,24,1,true),bm);bin.position.y=.35;bin.castShadow=true;g.add(bin);
  const bt=new T.Mesh(new T.CircleGeometry(.28,24),bm);bt.rotation.x=-Math.PI/2;bt.position.y=.01;g.add(bt);
@@ -433,7 +393,6 @@ chair(2.3,-.95,Math.PI+.25,'#9fe3d7');
  ['chat','badges','maps','dark\nmode','AI\nbuddy','polls'].forEach((t,i)=>{const s=P(.26,.26,sticky(PAST[i%7],t),Math.cos(i)*.18,.85+i*.03,Math.sin(i)*.18,g,{side:T.DoubleSide});s.rotation.set(-.9+rnd()*.6,rnd()*3,rnd()-.5)});
  for(let i=0;i<10;i++){const a=rnd()*6.28,r=.6+rnd()*1.1;ball(Math.cos(a)*r,.11,Math.sin(a)*r,1,g)}
  g.position.set(-3.9,0,1.4);item('ch4',g,[-3.9,.7,1.4],4.6)}
-/* ch5 testing station */
 {const g=new T.Group();desk(0,0,0,g);
  const app=tex(200,400,(g2,w,h)=>{g2.fillStyle='#fff';g2.fillRect(0,0,w,h);g2.fillStyle='#2f3bff';g2.fillRect(0,0,w,70);g2.fillStyle='#fff';g2.font='700 22px Inter Tight, sans-serif';g2.fillText('CIUP events',16,46);['#f6b8cb','#fbe98a','#9fe3d7','#cdbdf7'].forEach((c,i)=>{g2.fillStyle=c;g2.fillRect(14,86+i*76,w-28,64);g2.fillStyle='#0004';g2.fillRect(26,100+i*76,90,10);g2.fillRect(26,118+i*76,60,8)})});
  const st=new T.Group();B(.22,.42,.02,M('#111'),0,.21,0,st);P(.2,.4,app,0,.21,.011,st,{emissive:'#fff',emissiveMap:app,emissiveIntensity:.45});B(.16,.04,.2,M('#c9ccd4'),0,.0,.03,st);st.rotation.x=-.2;st.position.set(0,.8,0);g.add(st);
@@ -443,7 +402,6 @@ chair(2.3,-.95,Math.PI+.25,'#9fe3d7');
  B(.34,.16,.1,M('#111'),.65,.88,-.2,g);P(.3,.12,tm,.65,.88,-.149,g,{emissive:'#fff',emissiveMap:tm,emissiveIntensity:.4});
  g.position.set(.9,0,1.5);g.rotation.y=-.25;item('ch5',g,[.9,.9,1.5],4.6)}
 chair(.6,2.4,Math.PI-.2,'#fbe98a');chair(1.9,2.2,Math.PI+.5,'#cdbdf7',.05);
-/* ch6 feedback stack on a stool */
 {const g=new T.Group();const sm=M('#2f3bff');const top=new T.Mesh(new T.CylinderGeometry(.42,.42,.06,28),M('#d9b48a'));top.position.y=.62;top.castShadow=top.receiveShadow=true;g.add(top);
  [[-.22,-.22],[.22,-.22],[-.22,.22],[.22,.22]].forEach(([a,b])=>B(.05,.6,.05,sm,a,.3,b,g));
  const pm=M('#ffffff');for(let i=0;i<7;i++){const s=B(.42,.008,.56,pm,(rnd()-.5)*.05,.655+i*.009,(rnd()-.5)*.05,g);s.rotation.y=(rnd()-.5)*.25}
@@ -452,12 +410,10 @@ chair(.6,2.4,Math.PI-.2,'#fbe98a');chair(1.9,2.2,Math.PI+.5,'#cdbdf7',.05);
  const pen=new T.Mesh(new T.CylinderGeometry(.015,.015,.4,10),M('#e03131'));pen.rotation.set(Math.PI/2,0,.9);pen.position.set(.12,.735,.1);g.add(pen);
  for(let i=0;i<3;i++){const f=flat(.42,.56,fb,-.7+i*.25,.005+i*.002,.5+rnd()*.3,rnd()*2,g)}
  g.position.set(4.3,0,.6);item('ch6',g,[4.3,.8,.6],4.4)}
-/* end notebook on window seat */
 {const g=new T.Group();B(2.4,.5,.9,M('#ffffff'),0,.25,0,g);B(2.3,.12,.8,M('#cdbdf7'),0,.56,0,g);
  const pg=tex(400,280,(g2,w,h)=>{g2.fillStyle='#fffdf6';g2.fillRect(0,0,w,h);g2.fillStyle='#e8e2d4';g2.fillRect(w/2-2,0,4,h);hand(g2,'Moving forward',20,50,36,'#2f3bff');['balance creative +','analytical','enjoy the process','change direction','is ok :)'].forEach((l,i)=>hand(g2,l,20,100+i*36,28,'#222',500));scrib(g2,w/2+20,50,170,6,34,'#0004')});
  flat(.8,.56,pg,-.2,.625,0,.2,g);mug(.45,.62,-.15,'#fbe98a',g);
  g.rotation.y=Math.PI/2;g.position.set(-5.4,0,3.2);item('end',g,[-5,.8,3.2],4.6)}
-/* clutter */
 for(let i=0;i<10;i++){const x=-1+rnd()*5.5,z=.2+rnd()*4;ball(x,.11,z)}
 for(let i=0;i<7;i++){flat(.28,.28,sticky(PAST[i%7]),-2+rnd()*6,.004+i*.001,-.2+rnd()*4.4,rnd()*6)}
 {const bp=new T.Group();B(.5,.6,.28,M('#e03131'),0,.3,0,bp);B(.4,.22,.06,M('#b42020'),0,.22,.16,bp);bp.position.set(-1.1,0,-2.9);bp.rotation.set(.12,.4,0);scene.add(bp)}
@@ -467,7 +423,6 @@ chair(4.6,-2.6,.8,'#2f3bff',.0);
 B(.9,.02,.6,M('#ffffff'),3.8,.01,2.9).rotation.y=.5;
 };
 
-/* Fabi sprite */
 const TOR={w:266,h:400};const CW=300,CH=TOR.h+300;
 const parts={};const ti=new Image();ti.onload=()=>{parts.t=ti;parts.ok=true};ti.src='fabi_torso.webp';
 const drawWalk=(g,ph,seated)=>{g.clearRect(0,0,CW,CH);if(!parts.ok)return;
@@ -523,7 +478,6 @@ const DOOR={x:4.95,z:-4.97,leaf:null,open:0};
  const plate=tex(256,96,(g2,w,h)=>{g2.fillStyle='#ff6b1a';g2.fillRect(0,0,w,h);g2.fillStyle='#fff';g2.font='700 44px Inter Tight, sans-serif';g2.fillText('MANI202',22,64)});P(.5,.19,plate,0,2.5,.04,g);
  g.position.set(DOOR.x,0,DOOR.z);scene.add(g)}
 
-/* camera */
 const st={t:new T.Vector3(-.3,1.1,-.6),r:20,th:.72,ph:1.02};
 HOME.t=st.t.clone();HOME.r=12.8;goal.t=HOME.t.clone();goal.r=HOME.r;
 const g2={th:.72,ph:1.02};
@@ -532,7 +486,6 @@ let W=0,H=0,off=0;
 const size=()=>{W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.fov=W<H?52:34};
 addEventListener('resize',size);size();
 
-/* input */
 const cv=$('c'),tip=$('tip'),ray=new T.Raycaster(),mv=new T.Vector2();
 const ptrs=new Map();let drag=null,moved=0,pinch=0,hover=null;
 const pick=(x,y)=>{mv.set(x/W*2-1,-(y/H)*2+1);ray.setFromCamera(mv,cam);const hit=ray.intersectObjects(items.map(i=>i.g),true)[0];if(!hit)return null;let o=hit.object;while(o&&o.userData.id===undefined)o=o.parent;return o?items.findIndex(i=>i.g===o):null};
@@ -547,14 +500,12 @@ cv.addEventListener('pointermove',e=>{
 const up=e=>{ptrs.delete(e.pointerId);cv.classList.remove('grab');if(ptrs.size<2)pinch=0;if(drag&&moved<6&&e.type==='pointerup'){const i=pick(e.clientX,e.clientY);if(i!=null)show(i)}drag=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{hover=null;tip.classList.remove('on')});
-cv.addEventListener('wheel',e=>{e.preventDefault();goal.r=Math.min(28,Math.max(1.2,goal.r*(1+e.deltaY*.001)))},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();goal.r=Math.min(28,Math.max(0.3,goal.r*(1+e.deltaY*.004)))},{passive:false});
 
-/* hotspots */
 const hs=$('hs');
 const dots=C.map((c,i)=>{const b=document.createElement('span');b.className='dot';b.textContent=c.n;hs.appendChild(b);return b});
 const v=new T.Vector3();
 
-/* loop */
 const clock=new T.Clock();
 const loop=()=>{
  const dt=Math.min(clock.getDelta(),.05),k=1-Math.pow(.002,dt);
@@ -576,7 +527,6 @@ const loop=()=>{
  if(!hallOn)renderer.render(scene,cam);requestAnimationFrame(loop);
 };
 
-/* boot */
 let ready=false;
 let entered=false;
 let hallOn=false;
