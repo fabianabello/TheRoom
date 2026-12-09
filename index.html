@@ -336,6 +336,7 @@ if(renderer){
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 renderer.outputEncoding=T.sRGBEncoding;
+renderer.physicallyCorrectLights=true;
 const scene=new T.Scene();scene.background=new T.Color('#c8601e');
 const cam=new T.PerspectiveCamera(34,1,.1,100);
 
@@ -559,7 +560,7 @@ const loop=()=>{
  const sheet=W<=640,dOff=open?(sheet?H*.68:Math.min(460,W)):0;
  off+=(dOff-off)*k;
  holdR();
- st.t.lerp(goal.t,k);if(st.t.distanceTo(goal.t)<.001)st.t.copy(goal.t);const dr=goal.r-st.r;st.r+=Math.abs(dr)<.005?dr:dr*k*.8;const snap=v=>Math.abs(v)<.0005?0:v;st.th+=snap(g2.th-st.th)*k;st.ph+=snap(g2.ph-st.ph)*k;
+ st.t.lerp(goal.t,k);if(st.t.distanceTo(goal.t)<.001)st.t.copy(goal.t);const dr=goal.r-st.r;st.r+=Math.abs(dr)<.005?dr:dr*Math.min(1,k*5);const snap=v=>Math.abs(v)<.0005?0:v;st.th+=snap(g2.th-st.th)*k;st.ph+=snap(g2.ph-st.ph)*k;
  const rr=st.r*(W<H?1.15:1);
  cam.position.set(st.t.x+rr*Math.sin(st.ph)*Math.sin(st.th),st.t.y+rr*Math.cos(st.ph),st.t.z+rr*Math.sin(st.ph)*Math.cos(st.th));
  cam.lookAt(st.t);
