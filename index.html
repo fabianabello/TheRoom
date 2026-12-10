@@ -617,7 +617,7 @@ const hallway=cb=>{entered=true;cb&&cb()};
 $('fc-dframe').addEventListener('click',()=>{if(!ready||$('fc-dframe').classList.contains('open'))return;$('fc-dframe').classList.add('open');setTimeout(()=>{hallway();$('load').classList.add('out')},450);});
 const fontsP=document.fonts?Promise.race([Promise.all([document.fonts.load('700 40px Caveat'),document.fonts.load('500 40px Caveat'),document.fonts.load('600 20px "Inter Tight"')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
 const muralP=new Promise(res=>new T.TextureLoader().load('mural.webp',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=8;res(t)},undefined,()=>res(tex(8,8,g=>{g.fillStyle='#fafafa';g.fillRect(0,0,8,8)}))));
-Promise.all([muralP,fontsP]).then(([m])=>{build(m);scene.userData.addLaura();ready=true;$('fc-dframe').classList.add('ready');loop()});
+Promise.all([muralP,fontsP]).then(([m])=>{build(m);ready=true;$('fc-dframe').classList.add('ready');loop()});
 }
 }
 </script>
