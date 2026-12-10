@@ -469,6 +469,92 @@ const fabiTick=(dt,t)=>{const s=fb.s;
  if(on)tag.style.transform=`translate(${Math.round((fv.x+1)/2*W)}px,${Math.round((1-fv.y)/2*H)}px) translate(-50%,-100%)`;
 };
 
+// LAURA — teacher character seated at interview desk
+{const LW=200,LH=380;
+ const lcv=document.createElement('canvas');lcv.width=LW;lcv.height=LH;
+ const lg=lcv.getContext('2d');
+ const cx=100,hy=56;
+ // hair back
+ lg.fillStyle='#3d1f0a';lg.beginPath();lg.ellipse(cx,hy+14,32,38,0,0,Math.PI*2);lg.fill();
+ lg.beginPath();lg.moveTo(cx-30,hy+6);lg.bezierCurveTo(cx-54,hy+40,cx-48,hy+100,cx-40,hy+140);lg.lineTo(cx-24,hy+140);lg.bezierCurveTo(cx-30,hy+100,cx-36,hy+40,cx-14,hy+6);lg.closePath();lg.fill();
+ // face
+ lg.fillStyle='#f5c8a0';lg.beginPath();lg.ellipse(cx,hy+16,28,33,0,0,Math.PI*2);lg.fill();
+ lg.fillRect(cx-10,hy+47,20,22);
+ // white collar
+ lg.fillStyle='#f0ece4';lg.beginPath();lg.moveTo(cx-16,hy+68);lg.lineTo(cx-8,hy+56);lg.lineTo(cx,hy+62);lg.lineTo(cx+8,hy+56);lg.lineTo(cx+16,hy+68);lg.lineTo(cx+12,hy+82);lg.lineTo(cx-12,hy+82);lg.closePath();lg.fill();
+ // dark brown sweater body
+ const sy=hy+76,wy=sy+86;
+ lg.fillStyle='#4a2410';
+ lg.beginPath();lg.moveTo(cx-44,sy);lg.bezierCurveTo(cx-46,sy+40,cx-44,sy+76,cx-40,wy);lg.lineTo(cx+40,wy);lg.bezierCurveTo(cx+44,sy+76,cx+46,sy+40,cx+44,sy);lg.lineTo(cx+22,sy-6);lg.lineTo(cx,sy+4);lg.lineTo(cx-22,sy-6);lg.closePath();lg.fill();
+ // sleeves
+ lg.beginPath();lg.moveTo(cx-42,sy+4);lg.bezierCurveTo(cx-66,sy+16,cx-72,sy+52,cx-68,sy+78);lg.lineTo(cx-54,sy+78);lg.bezierCurveTo(cx-56,sy+52,cx-50,sy+16,cx-28,sy+8);lg.closePath();lg.fill();
+ lg.beginPath();lg.moveTo(cx+42,sy+4);lg.bezierCurveTo(cx+66,sy+16,cx+72,sy+52,cx+68,sy+78);lg.lineTo(cx+54,sy+78);lg.bezierCurveTo(cx+56,sy+52,cx+50,sy+16,cx+28,sy+8);lg.closePath();lg.fill();
+ // hands
+ lg.fillStyle='#f5c8a0';
+ lg.beginPath();lg.ellipse(cx-61,sy+82,10,8,-.2,0,Math.PI*2);lg.fill();
+ lg.beginPath();lg.ellipse(cx+61,sy+82,10,8,.2,0,Math.PI*2);lg.fill();
+ // black pants seated (thighs out, shins down)
+ lg.fillStyle='#1a1a2a';
+ lg.beginPath();lg.moveTo(cx-8,wy);lg.lineTo(cx-8,wy+14);lg.bezierCurveTo(cx-8,wy+18,cx-16,wy+20,cx-50,wy+20);lg.lineTo(cx-50,wy+6);lg.bezierCurveTo(cx-16,wy+6,cx-8,wy+4,cx-8,wy);lg.closePath();lg.fill();
+ lg.beginPath();lg.moveTo(cx+8,wy);lg.lineTo(cx+8,wy+14);lg.bezierCurveTo(cx+8,wy+18,cx+16,wy+20,cx+50,wy+20);lg.lineTo(cx+50,wy+6);lg.bezierCurveTo(cx+16,wy+6,cx+8,wy+4,cx+8,wy);lg.closePath();lg.fill();
+ lg.beginPath();lg.moveTo(cx-58,wy+6);lg.lineTo(cx-40,wy+6);lg.lineTo(cx-40,wy+100);lg.lineTo(cx-58,wy+100);lg.closePath();lg.fill();
+ lg.beginPath();lg.moveTo(cx+40,wy+6);lg.lineTo(cx+58,wy+6);lg.lineTo(cx+58,wy+100);lg.lineTo(cx+40,wy+100);lg.closePath();lg.fill();
+ // loafers
+ lg.fillStyle='#111';
+ lg.beginPath();lg.ellipse(cx-49,wy+108,16,8,0,0,Math.PI*2);lg.fill();
+ lg.beginPath();lg.ellipse(cx+49,wy+108,16,8,0,0,Math.PI*2);lg.fill();
+ // hair front
+ lg.fillStyle='#3d1f0a';
+ lg.beginPath();lg.arc(cx,hy+4,28,Math.PI+.1,-.1);lg.bezierCurveTo(cx+26,hy-16,cx-26,hy-16,cx,hy+4);lg.fill();
+ // side ponytail right
+ lg.beginPath();lg.moveTo(cx+24,hy+4);lg.bezierCurveTo(cx+48,hy+16,cx+54,hy+54,cx+46,hy+100);lg.lineTo(cx+32,hy+100);lg.bezierCurveTo(cx+38,hy+54,cx+34,hy+16,cx+14,hy+4);lg.closePath();lg.fill();
+ // hair tie
+ lg.fillStyle='#c0392b';lg.beginPath();lg.arc(cx+42,hy+100,5,0,Math.PI*2);lg.fill();
+ // round glasses
+ lg.strokeStyle='#7a4820';lg.lineWidth=3;lg.fillStyle='rgba(180,220,255,0.12)';
+ lg.beginPath();lg.arc(cx-12,hy+20,11,0,Math.PI*2);lg.fill();lg.stroke();
+ lg.beginPath();lg.arc(cx+12,hy+20,11,0,Math.PI*2);lg.fill();lg.stroke();
+ lg.beginPath();lg.moveTo(cx-1,hy+20);lg.lineTo(cx+1,hy+20);lg.stroke();
+ lg.beginPath();lg.moveTo(cx-23,hy+19);lg.lineTo(cx-32,hy+16);lg.stroke();
+ lg.beginPath();lg.moveTo(cx+23,hy+19);lg.lineTo(cx+32,hy+16);lg.stroke();
+ // eyes
+ lg.fillStyle='#fff';lg.beginPath();lg.ellipse(cx-12,hy+20,8,9,0,0,Math.PI*2);lg.fill();
+ lg.beginPath();lg.ellipse(cx+12,hy+20,8,9,0,0,Math.PI*2);lg.fill();
+ lg.fillStyle='#3a1a08';lg.beginPath();lg.ellipse(cx-11,hy+21,5,6,0,0,Math.PI*2);lg.fill();
+ lg.beginPath();lg.ellipse(cx+13,hy+21,5,6,0,0,Math.PI*2);lg.fill();
+ lg.fillStyle='#fff';lg.beginPath();lg.arc(cx-9,hy+18,2,0,Math.PI*2);lg.fill();
+ lg.beginPath();lg.arc(cx+15,hy+18,2,0,Math.PI*2);lg.fill();
+ lg.strokeStyle='#2a1008';lg.lineWidth=2;lg.lineCap='round';
+ lg.beginPath();lg.arc(cx-12,hy+20,9,Math.PI+.3,-.3);lg.stroke();
+ lg.beginPath();lg.arc(cx+12,hy+20,9,Math.PI+.3,-.3);lg.stroke();
+ // eyebrows
+ lg.strokeStyle='#2a1008';lg.lineWidth=2.5;
+ lg.beginPath();lg.moveTo(cx-20,hy+9);lg.quadraticCurveTo(cx-12,hy+5,cx-4,hy+9);lg.stroke();
+ lg.beginPath();lg.moveTo(cx+4,hy+9);lg.quadraticCurveTo(cx+12,hy+5,cx+20,hy+9);lg.stroke();
+ // nose & smile
+ lg.strokeStyle='#c8956a';lg.lineWidth=1.5;
+ lg.beginPath();lg.arc(cx,hy+30,4,.2,Math.PI-.2);lg.stroke();
+ lg.strokeStyle='#b06040';lg.lineWidth=2;
+ lg.beginPath();lg.arc(cx,hy+38,8,.2,Math.PI-.2);lg.stroke();
+ // blush
+ lg.fillStyle='rgba(255,140,100,.2)';
+ lg.beginPath();lg.ellipse(cx-28,hy+30,10,6,0,0,Math.PI*2);lg.fill();
+ lg.beginPath();lg.ellipse(cx+28,hy+30,10,6,0,0,Math.PI*2);lg.fill();
+ // small gold hoops
+ lg.strokeStyle='#d4a020';lg.lineWidth=2.5;
+ lg.beginPath();lg.arc(cx-30,hy+22,4,-.4,Math.PI+.4);lg.stroke();
+ lg.beginPath();lg.arc(cx+30,hy+22,4,Math.PI-.4,2*Math.PI+.4);lg.stroke();
+ // name tag
+ lg.fillStyle='#ff6b1a';lg.fillRect(cx-24,sy+18,48,22);
+ lg.fillStyle='#fff';lg.font='700 12px Inter Tight,sans-serif';lg.textAlign='center';lg.fillText('LAURA',cx,sy+33);lg.textAlign='left';
+ const ltex=new T.CanvasTexture(lcv);ltex.encoding=T.sRGBEncoding;
+ const lsp=new T.Sprite(new T.SpriteMaterial({map:ltex,transparent:true,alphaTest:.08}));
+ const LUP=1.6/LH;lsp.center.set(.5,0);lsp.scale.set(LW*LUP,LH*LUP,1);
+ lsp.position.set(-2.4,.46,-2.05);scene.add(lsp);
+ const ltag=document.createElement('button');ltag.className='name3d';ltag.textContent='Laura';document.body.appendChild(ltag);
+ const lv=new T.Vector3();
+ scene.userData.lauraTick=()=>{lv.copy(lsp.position);lv.y+=LH*LUP+.08;lv.project(cam);const on=lv.z<1;ltag.classList.toggle('on',on);if(on)ltag.style.transform=`translate(${Math.round((lv.x+1)/2*W)}px,${Math.round((1-lv.y)/2*H)}px) translate(-50%,-100%)`};}
+
 const DOOR={x:4.95,z:-4.97,leaf:null,open:0};
 {const g=new T.Group();const fm=M('#ffffff');B(.1,2.2,.14,fm,-.55,1.1,.03,g);B(.1,2.2,.14,fm,.55,1.1,.03,g);B(1.2,.12,.14,fm,0,2.24,.03,g);
  const d=new T.Mesh(new T.PlaneGeometry(1.0,2.18),new T.MeshBasicMaterial({color:0x080808,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));d.position.set(0,1.09,.035);g.add(d);
@@ -492,7 +578,7 @@ const pick=(x,y)=>{mv.set(x/W*2-1,-(y/H)*2+1);ray.setFromCamera(mv,cam);const hi
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});drag={x:e.clientX,y:e.clientY};moved=0;cv.classList.add('grab');if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
 cv.addEventListener('pointermove',e=>{
  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){goal.r=Math.min(28,Math.max(0.3,goal.r*pinch/d))}pinch=d;moved=99;return}
+ if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){goal.r=Math.min(60,Math.max(0.3,goal.r*pinch/d))}pinch=d;moved=99;return}
  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
   if(e.shiftKey){const side=new T.Vector3(-Math.cos(st.th),0,Math.sin(st.th));const up=new T.Vector3(0,1,0);goal.t.addScaledVector(side,dx*st.r*.0015);goal.t.addScaledVector(up,-dy*st.r*.0015);goal.t.x=Math.max(-5.5,Math.min(5.5,goal.t.x));goal.t.y=Math.max(0,Math.min(4,goal.t.y));goal.t.z=Math.max(-4.8,Math.min(4.8,goal.t.z));}else{g2.th=Math.min(2.2,Math.max(-.6,g2.th-dx*.005));g2.ph=Math.min(1.58,Math.max(.15,g2.ph-dy*.004));}drag={x:e.clientX,y:e.clientY};return}
  if(e.pointerType==='mouse'){const i=pick(e.clientX,e.clientY);hover=i;cv.classList.toggle('pt',i!=null);if(i!=null){tip.textContent=`${C[i].lab}: ${C[i].t}`;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.classList.add('on')}else tip.classList.remove('on')}
@@ -500,7 +586,7 @@ cv.addEventListener('pointermove',e=>{
 const up=e=>{ptrs.delete(e.pointerId);cv.classList.remove('grab');if(ptrs.size<2)pinch=0;if(drag&&moved<6&&e.type==='pointerup'){const i=pick(e.clientX,e.clientY);if(i!=null)show(i)}drag=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{hover=null;tip.classList.remove('on')});
-cv.addEventListener('wheel',e=>{e.preventDefault();goal.r=Math.min(28,Math.max(0.3,goal.r*(1+e.deltaY*.004)))},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();goal.r=Math.min(60,Math.max(0.3,goal.r*(1+e.deltaY*.018)))},{passive:false});
 
 const hs=$('hs');
 const dots=C.map((c,i)=>{const b=document.createElement('span');b.className='dot';b.textContent=c.n;hs.appendChild(b);return b});
@@ -513,7 +599,7 @@ const loop=()=>{
  const sheet=W<=640,dOff=open?(sheet?H*.68:Math.min(460,W)):0;
  off+=(dOff-off)*k;
  holdR();
- st.t.lerp(goal.t,k);if(st.t.distanceTo(goal.t)<.001)st.t.copy(goal.t);const dr=goal.r-st.r;st.r+=Math.abs(dr)<.005?dr:dr*Math.min(1,k*5);const snap=v=>Math.abs(v)<.0005?0:v;st.th+=snap(g2.th-st.th)*k;st.ph+=snap(g2.ph-st.ph)*k;
+ st.t.lerp(goal.t,k);if(st.t.distanceTo(goal.t)<.001)st.t.copy(goal.t);const dr=goal.r-st.r;st.r+=Math.abs(dr)<.005?dr:dr*Math.min(1,k*14);const snap=v=>Math.abs(v)<.0005?0:v;st.th+=snap(g2.th-st.th)*k;st.ph+=snap(g2.ph-st.ph)*k;
  const rr=st.r*(W<H?1.15:1);
  cam.position.set(st.t.x+rr*Math.sin(st.ph)*Math.sin(st.th),st.t.y+rr*Math.cos(st.ph),st.t.z+rr*Math.sin(st.ph)*Math.cos(st.th));
  cam.lookAt(st.t);
@@ -524,6 +610,7 @@ const loop=()=>{
   v.copy(it.a);v.y+=.75;v.project(cam);const d=dots[i];
   if(v.z>1){d.style.opacity=0}else{d.style.opacity='';d.style.transform=`translate(${Math.round((v.x+1)/2*W)}px,${Math.round((1-v.y)/2*H)}px)`}});
  fabiTick(dt,t);
+ if(scene.userData.lauraTick)scene.userData.lauraTick();
  if(!hallOn)renderer.render(scene,cam);requestAnimationFrame(loop);
 };
 
