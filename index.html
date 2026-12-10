@@ -469,91 +469,87 @@ const fabiTick=(dt,t)=>{const s=fb.s;
  if(on)tag.style.transform=`translate(${Math.round((fv.x+1)/2*W)}px,${Math.round((1-fv.y)/2*H)}px) translate(-50%,-100%)`;
 };
 
-// LAURA — teacher character seated at interview desk
-{const LW=200,LH=380;
+// LAURA — teacher seated at interview desk, drawn after build() so tex() helper is available
+scene.userData.addLaura=()=>{
+ const LW=200,LH=380,cx=100,hy=56;
  const lcv=document.createElement('canvas');lcv.width=LW;lcv.height=LH;
- const lg=lcv.getContext('2d');
- const cx=100,hy=56;
+ const g=lcv.getContext('2d');
  // hair back
- lg.fillStyle='#3d1f0a';lg.beginPath();lg.ellipse(cx,hy+14,32,38,0,0,Math.PI*2);lg.fill();
- lg.beginPath();lg.moveTo(cx-30,hy+6);lg.bezierCurveTo(cx-54,hy+40,cx-48,hy+100,cx-40,hy+140);lg.lineTo(cx-24,hy+140);lg.bezierCurveTo(cx-30,hy+100,cx-36,hy+40,cx-14,hy+6);lg.closePath();lg.fill();
- // face
- lg.fillStyle='#f5c8a0';lg.beginPath();lg.ellipse(cx,hy+16,28,33,0,0,Math.PI*2);lg.fill();
- lg.fillRect(cx-10,hy+47,20,22);
+ g.fillStyle='#3d1f0a';g.beginPath();g.ellipse(cx,hy+14,32,38,0,0,Math.PI*2);g.fill();
+ g.beginPath();g.moveTo(cx-30,hy+6);g.bezierCurveTo(cx-54,hy+40,cx-48,hy+100,cx-40,hy+140);g.lineTo(cx-24,hy+140);g.bezierCurveTo(cx-30,hy+100,cx-36,hy+40,cx-14,hy+6);g.closePath();g.fill();
+ // face + neck
+ g.fillStyle='#f5c8a0';g.beginPath();g.ellipse(cx,hy+16,28,33,0,0,Math.PI*2);g.fill();
+ g.fillRect(cx-10,hy+47,20,22);
  // white collar
- lg.fillStyle='#f0ece4';lg.beginPath();lg.moveTo(cx-16,hy+68);lg.lineTo(cx-8,hy+56);lg.lineTo(cx,hy+62);lg.lineTo(cx+8,hy+56);lg.lineTo(cx+16,hy+68);lg.lineTo(cx+12,hy+82);lg.lineTo(cx-12,hy+82);lg.closePath();lg.fill();
- // dark brown sweater body
+ g.fillStyle='#f0ece4';g.beginPath();g.moveTo(cx-16,hy+68);g.lineTo(cx-8,hy+56);g.lineTo(cx,hy+62);g.lineTo(cx+8,hy+56);g.lineTo(cx+16,hy+68);g.lineTo(cx+12,hy+82);g.lineTo(cx-12,hy+82);g.closePath();g.fill();
+ // sweater
  const sy=hy+76,wy=sy+86;
- lg.fillStyle='#4a2410';
- lg.beginPath();lg.moveTo(cx-44,sy);lg.bezierCurveTo(cx-46,sy+40,cx-44,sy+76,cx-40,wy);lg.lineTo(cx+40,wy);lg.bezierCurveTo(cx+44,sy+76,cx+46,sy+40,cx+44,sy);lg.lineTo(cx+22,sy-6);lg.lineTo(cx,sy+4);lg.lineTo(cx-22,sy-6);lg.closePath();lg.fill();
- // sleeves
- lg.beginPath();lg.moveTo(cx-42,sy+4);lg.bezierCurveTo(cx-66,sy+16,cx-72,sy+52,cx-68,sy+78);lg.lineTo(cx-54,sy+78);lg.bezierCurveTo(cx-56,sy+52,cx-50,sy+16,cx-28,sy+8);lg.closePath();lg.fill();
- lg.beginPath();lg.moveTo(cx+42,sy+4);lg.bezierCurveTo(cx+66,sy+16,cx+72,sy+52,cx+68,sy+78);lg.lineTo(cx+54,sy+78);lg.bezierCurveTo(cx+56,sy+52,cx+50,sy+16,cx+28,sy+8);lg.closePath();lg.fill();
+ g.fillStyle='#4a2410';
+ g.beginPath();g.moveTo(cx-44,sy);g.bezierCurveTo(cx-46,sy+40,cx-44,sy+76,cx-40,wy);g.lineTo(cx+40,wy);g.bezierCurveTo(cx+44,sy+76,cx+46,sy+40,cx+44,sy);g.lineTo(cx+22,sy-6);g.lineTo(cx,sy+4);g.lineTo(cx-22,sy-6);g.closePath();g.fill();
+ g.beginPath();g.moveTo(cx-42,sy+4);g.bezierCurveTo(cx-66,sy+16,cx-72,sy+52,cx-68,sy+78);g.lineTo(cx-54,sy+78);g.bezierCurveTo(cx-56,sy+52,cx-50,sy+16,cx-28,sy+8);g.closePath();g.fill();
+ g.beginPath();g.moveTo(cx+42,sy+4);g.bezierCurveTo(cx+66,sy+16,cx+72,sy+52,cx+68,sy+78);g.lineTo(cx+54,sy+78);g.bezierCurveTo(cx+56,sy+52,cx+50,sy+16,cx+28,sy+8);g.closePath();g.fill();
  // hands
- lg.fillStyle='#f5c8a0';
- lg.beginPath();lg.ellipse(cx-61,sy+82,10,8,-.2,0,Math.PI*2);lg.fill();
- lg.beginPath();lg.ellipse(cx+61,sy+82,10,8,.2,0,Math.PI*2);lg.fill();
- // black pants seated (thighs out, shins down)
- lg.fillStyle='#1a1a2a';
- lg.beginPath();lg.moveTo(cx-8,wy);lg.lineTo(cx-8,wy+14);lg.bezierCurveTo(cx-8,wy+18,cx-16,wy+20,cx-50,wy+20);lg.lineTo(cx-50,wy+6);lg.bezierCurveTo(cx-16,wy+6,cx-8,wy+4,cx-8,wy);lg.closePath();lg.fill();
- lg.beginPath();lg.moveTo(cx+8,wy);lg.lineTo(cx+8,wy+14);lg.bezierCurveTo(cx+8,wy+18,cx+16,wy+20,cx+50,wy+20);lg.lineTo(cx+50,wy+6);lg.bezierCurveTo(cx+16,wy+6,cx+8,wy+4,cx+8,wy);lg.closePath();lg.fill();
- lg.beginPath();lg.moveTo(cx-58,wy+6);lg.lineTo(cx-40,wy+6);lg.lineTo(cx-40,wy+100);lg.lineTo(cx-58,wy+100);lg.closePath();lg.fill();
- lg.beginPath();lg.moveTo(cx+40,wy+6);lg.lineTo(cx+58,wy+6);lg.lineTo(cx+58,wy+100);lg.lineTo(cx+40,wy+100);lg.closePath();lg.fill();
+ g.fillStyle='#f5c8a0';
+ g.beginPath();g.ellipse(cx-61,sy+82,10,8,-.2,0,Math.PI*2);g.fill();
+ g.beginPath();g.ellipse(cx+61,sy+82,10,8,.2,0,Math.PI*2);g.fill();
+ // black pants seated
+ g.fillStyle='#1a1a2a';
+ g.beginPath();g.moveTo(cx-8,wy);g.lineTo(cx-8,wy+14);g.bezierCurveTo(cx-8,wy+18,cx-16,wy+20,cx-50,wy+20);g.lineTo(cx-50,wy+6);g.bezierCurveTo(cx-16,wy+6,cx-8,wy+4,cx-8,wy);g.closePath();g.fill();
+ g.beginPath();g.moveTo(cx+8,wy);g.lineTo(cx+8,wy+14);g.bezierCurveTo(cx+8,wy+18,cx+16,wy+20,cx+50,wy+20);g.lineTo(cx+50,wy+6);g.bezierCurveTo(cx+16,wy+6,cx+8,wy+4,cx+8,wy);g.closePath();g.fill();
+ g.fillRect(cx-58,wy+6,18,94);g.fillRect(cx+40,wy+6,18,94);
  // loafers
- lg.fillStyle='#111';
- lg.beginPath();lg.ellipse(cx-49,wy+108,16,8,0,0,Math.PI*2);lg.fill();
- lg.beginPath();lg.ellipse(cx+49,wy+108,16,8,0,0,Math.PI*2);lg.fill();
- // hair front
- lg.fillStyle='#3d1f0a';
- lg.beginPath();lg.arc(cx,hy+4,28,Math.PI+.1,-.1);lg.bezierCurveTo(cx+26,hy-16,cx-26,hy-16,cx,hy+4);lg.fill();
- // side ponytail right
- lg.beginPath();lg.moveTo(cx+24,hy+4);lg.bezierCurveTo(cx+48,hy+16,cx+54,hy+54,cx+46,hy+100);lg.lineTo(cx+32,hy+100);lg.bezierCurveTo(cx+38,hy+54,cx+34,hy+16,cx+14,hy+4);lg.closePath();lg.fill();
- // hair tie
- lg.fillStyle='#c0392b';lg.beginPath();lg.arc(cx+42,hy+100,5,0,Math.PI*2);lg.fill();
- // round glasses
- lg.strokeStyle='#7a4820';lg.lineWidth=3;lg.fillStyle='rgba(180,220,255,0.12)';
- lg.beginPath();lg.arc(cx-12,hy+20,11,0,Math.PI*2);lg.fill();lg.stroke();
- lg.beginPath();lg.arc(cx+12,hy+20,11,0,Math.PI*2);lg.fill();lg.stroke();
- lg.beginPath();lg.moveTo(cx-1,hy+20);lg.lineTo(cx+1,hy+20);lg.stroke();
- lg.beginPath();lg.moveTo(cx-23,hy+19);lg.lineTo(cx-32,hy+16);lg.stroke();
- lg.beginPath();lg.moveTo(cx+23,hy+19);lg.lineTo(cx+32,hy+16);lg.stroke();
+ g.fillStyle='#111';
+ g.beginPath();g.ellipse(cx-49,wy+108,16,8,0,0,Math.PI*2);g.fill();
+ g.beginPath();g.ellipse(cx+49,wy+108,16,8,0,0,Math.PI*2);g.fill();
+ // hair front + ponytail
+ g.fillStyle='#3d1f0a';
+ g.beginPath();g.arc(cx,hy+4,28,Math.PI+.1,-.1);g.bezierCurveTo(cx+26,hy-16,cx-26,hy-16,cx,hy+4);g.fill();
+ g.beginPath();g.moveTo(cx+24,hy+4);g.bezierCurveTo(cx+48,hy+16,cx+54,hy+54,cx+46,hy+100);g.lineTo(cx+32,hy+100);g.bezierCurveTo(cx+38,hy+54,cx+34,hy+16,cx+14,hy+4);g.closePath();g.fill();
+ g.fillStyle='#c0392b';g.beginPath();g.arc(cx+42,hy+100,5,0,Math.PI*2);g.fill();
+ // glasses
+ g.strokeStyle='#7a4820';g.lineWidth=3;g.fillStyle='rgba(180,220,255,0.12)';
+ g.beginPath();g.arc(cx-12,hy+20,11,0,Math.PI*2);g.fill();g.stroke();
+ g.beginPath();g.arc(cx+12,hy+20,11,0,Math.PI*2);g.fill();g.stroke();
+ g.beginPath();g.moveTo(cx-1,hy+20);g.lineTo(cx+1,hy+20);g.stroke();
+ g.beginPath();g.moveTo(cx-23,hy+19);g.lineTo(cx-34,hy+16);g.stroke();
+ g.beginPath();g.moveTo(cx+23,hy+19);g.lineTo(cx+34,hy+16);g.stroke();
  // eyes
- lg.fillStyle='#fff';lg.beginPath();lg.ellipse(cx-12,hy+20,8,9,0,0,Math.PI*2);lg.fill();
- lg.beginPath();lg.ellipse(cx+12,hy+20,8,9,0,0,Math.PI*2);lg.fill();
- lg.fillStyle='#3a1a08';lg.beginPath();lg.ellipse(cx-11,hy+21,5,6,0,0,Math.PI*2);lg.fill();
- lg.beginPath();lg.ellipse(cx+13,hy+21,5,6,0,0,Math.PI*2);lg.fill();
- lg.fillStyle='#fff';lg.beginPath();lg.arc(cx-9,hy+18,2,0,Math.PI*2);lg.fill();
- lg.beginPath();lg.arc(cx+15,hy+18,2,0,Math.PI*2);lg.fill();
- lg.strokeStyle='#2a1008';lg.lineWidth=2;lg.lineCap='round';
- lg.beginPath();lg.arc(cx-12,hy+20,9,Math.PI+.3,-.3);lg.stroke();
- lg.beginPath();lg.arc(cx+12,hy+20,9,Math.PI+.3,-.3);lg.stroke();
+ g.fillStyle='#fff';g.beginPath();g.ellipse(cx-12,hy+20,8,9,0,0,Math.PI*2);g.fill();
+ g.beginPath();g.ellipse(cx+12,hy+20,8,9,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#3a1a08';g.beginPath();g.ellipse(cx-11,hy+21,5,6,0,0,Math.PI*2);g.fill();
+ g.beginPath();g.ellipse(cx+13,hy+21,5,6,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#fff';g.beginPath();g.arc(cx-9,hy+18,2,0,Math.PI*2);g.fill();
+ g.beginPath();g.arc(cx+15,hy+18,2,0,Math.PI*2);g.fill();
+ g.strokeStyle='#2a1008';g.lineWidth=2;g.lineCap='round';
+ g.beginPath();g.arc(cx-12,hy+20,9,Math.PI+.3,-.3);g.stroke();
+ g.beginPath();g.arc(cx+12,hy+20,9,Math.PI+.3,-.3);g.stroke();
  // eyebrows
- lg.strokeStyle='#2a1008';lg.lineWidth=2.5;
- lg.beginPath();lg.moveTo(cx-20,hy+9);lg.quadraticCurveTo(cx-12,hy+5,cx-4,hy+9);lg.stroke();
- lg.beginPath();lg.moveTo(cx+4,hy+9);lg.quadraticCurveTo(cx+12,hy+5,cx+20,hy+9);lg.stroke();
- // nose & smile
- lg.strokeStyle='#c8956a';lg.lineWidth=1.5;
- lg.beginPath();lg.arc(cx,hy+30,4,.2,Math.PI-.2);lg.stroke();
- lg.strokeStyle='#b06040';lg.lineWidth=2;
- lg.beginPath();lg.arc(cx,hy+38,8,.2,Math.PI-.2);lg.stroke();
+ g.strokeStyle='#2a1008';g.lineWidth=2.5;
+ g.beginPath();g.moveTo(cx-20,hy+9);g.quadraticCurveTo(cx-12,hy+5,cx-4,hy+9);g.stroke();
+ g.beginPath();g.moveTo(cx+4,hy+9);g.quadraticCurveTo(cx+12,hy+5,cx+20,hy+9);g.stroke();
+ // nose + smile
+ g.strokeStyle='#c8956a';g.lineWidth=1.5;g.lineCap='round';
+ g.beginPath();g.arc(cx,hy+30,4,.2,Math.PI-.2);g.stroke();
+ g.strokeStyle='#b06040';g.lineWidth=2;
+ g.beginPath();g.arc(cx,hy+38,8,.2,Math.PI-.2);g.stroke();
  // blush
- lg.fillStyle='rgba(255,140,100,.2)';
- lg.beginPath();lg.ellipse(cx-28,hy+30,10,6,0,0,Math.PI*2);lg.fill();
- lg.beginPath();lg.ellipse(cx+28,hy+30,10,6,0,0,Math.PI*2);lg.fill();
- // small gold hoops
- lg.strokeStyle='#d4a020';lg.lineWidth=2.5;
- lg.beginPath();lg.arc(cx-30,hy+22,4,-.4,Math.PI+.4);lg.stroke();
- lg.beginPath();lg.arc(cx+30,hy+22,4,Math.PI-.4,2*Math.PI+.4);lg.stroke();
+ g.fillStyle='rgba(255,140,100,.2)';
+ g.beginPath();g.ellipse(cx-28,hy+30,10,6,0,0,Math.PI*2);g.fill();
+ g.beginPath();g.ellipse(cx+28,hy+30,10,6,0,0,Math.PI*2);g.fill();
+ // gold hoops
+ g.strokeStyle='#d4a020';g.lineWidth=2.5;
+ g.beginPath();g.arc(cx-30,hy+22,4,-.4,Math.PI+.4);g.stroke();
+ g.beginPath();g.arc(cx+30,hy+22,4,Math.PI-.4,2*Math.PI+.4);g.stroke();
  // name tag
- lg.fillStyle='#ff6b1a';lg.fillRect(cx-24,sy+18,48,22);
- lg.fillStyle='#fff';lg.font='700 12px Inter Tight,sans-serif';lg.textAlign='center';lg.fillText('LAURA',cx,sy+33);lg.textAlign='left';
+ g.fillStyle='#ff6b1a';g.fillRect(cx-26,sy+16,52,22);
+ g.fillStyle='#fff';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText('LAURA',cx,sy+31);g.textAlign='left';
  const ltex=new T.CanvasTexture(lcv);ltex.encoding=T.sRGBEncoding;
- const lsp=new T.Sprite(new T.SpriteMaterial({map:ltex,transparent:true,alphaTest:.08}));
+ const lsp=new T.Sprite(new T.SpriteMaterial({map:ltex,transparent:true,alphaTest:.05}));
  const LUP=1.6/LH;lsp.center.set(.5,0);lsp.scale.set(LW*LUP,LH*LUP,1);
  lsp.position.set(-2.4,.46,-2.05);scene.add(lsp);
  const ltag=document.createElement('button');ltag.className='name3d';ltag.textContent='Laura';document.body.appendChild(ltag);
  const lv=new T.Vector3();
- scene.userData.lauraTick=()=>{lv.copy(lsp.position);lv.y+=LH*LUP+.08;lv.project(cam);const on=lv.z<1;ltag.classList.toggle('on',on);if(on)ltag.style.transform=`translate(${Math.round((lv.x+1)/2*W)}px,${Math.round((1-lv.y)/2*H)}px) translate(-50%,-100%)`};}
+ scene.userData.lauraTick=()=>{lv.copy(lsp.position);lv.y+=LH*LUP+.08;lv.project(cam);const on=lv.z<1;ltag.classList.toggle('on',on);if(on)ltag.style.transform=`translate(${Math.round((lv.x+1)/2*W)}px,${Math.round((1-lv.y)/2*H)}px) translate(-50%,-100%)`};};
 
 const DOOR={x:4.95,z:-4.97,leaf:null,open:0};
 {const g=new T.Group();const fm=M('#ffffff');B(.1,2.2,.14,fm,-.55,1.1,.03,g);B(.1,2.2,.14,fm,.55,1.1,.03,g);B(1.2,.12,.14,fm,0,2.24,.03,g);
@@ -621,7 +617,7 @@ const hallway=cb=>{entered=true;cb&&cb()};
 $('fc-dframe').addEventListener('click',()=>{if(!ready||$('fc-dframe').classList.contains('open'))return;$('fc-dframe').classList.add('open');setTimeout(()=>{hallway();$('load').classList.add('out')},450);});
 const fontsP=document.fonts?Promise.race([Promise.all([document.fonts.load('700 40px Caveat'),document.fonts.load('500 40px Caveat'),document.fonts.load('600 20px "Inter Tight"')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
 const muralP=new Promise(res=>new T.TextureLoader().load('mural.webp',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=8;res(t)},undefined,()=>res(tex(8,8,g=>{g.fillStyle='#fafafa';g.fillRect(0,0,8,8)}))));
-Promise.all([muralP,fontsP]).then(([m])=>{build(m);ready=true;$('fc-dframe').classList.add('ready');loop()});
+Promise.all([muralP,fontsP]).then(([m])=>{build(m);scene.userData.addLaura();ready=true;$('fc-dframe').classList.add('ready');loop()});
 }
 }
 </script>
