@@ -711,6 +711,7 @@ let hallOn=false;
 const hallway=cb=>{entered=true;cb&&cb()};
 const doEnter=()=>{if($('fc-dframe').classList.contains('open'))return;$('fc-dframe').classList.add('open');setTimeout(()=>{hallway();$('load').classList.add('out')},450)};
 $('fc-dframe').addEventListener('click',doEnter);
+$('load').addEventListener('click',doEnter);
 const fontsP=document.fonts?Promise.race([Promise.all([document.fonts.load('700 40px Caveat'),document.fonts.load('500 40px Caveat'),document.fonts.load('600 20px "Inter Tight"')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
 const muralP=new Promise(res=>new T.TextureLoader().load('mural.webp',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=8;res(t)},undefined,()=>res(tex(8,8,g=>{g.fillStyle='#fafafa';g.fillRect(0,0,8,8)}))));
 loop();
