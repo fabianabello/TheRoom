@@ -32,8 +32,7 @@ button{font:inherit}
 @keyframes hglow{0%,100%{fill:#d4982a}50%{fill:#f8c840}}
 #fc-dframe.open #fc-dl{transform:scaleX(0);opacity:0}
 #fc-dframe.open #fc-dr{transform:scaleX(0);opacity:0}
-#click-me{display:none}
-#fc-dframe.ready #click-me{display:block}
+#click-me{display:block}
 #fc-dframe.open #click-me{display:none}
 @keyframes driftA{0%{transform:translateX(0)}100%{transform:translateX(26px)}}
 @keyframes driftB{0%{transform:translateX(0)}100%{transform:translateX(-20px)}}
@@ -707,16 +706,15 @@ const loop=()=>{
  if(!hallOn)renderer.render(scene,cam);requestAnimationFrame(loop);
 };
 
-let ready=false;
 let entered=false;
 let hallOn=false;
-let pendingEnter=false;
 const hallway=cb=>{entered=true;cb&&cb()};
 const doEnter=()=>{if($('fc-dframe').classList.contains('open'))return;$('fc-dframe').classList.add('open');setTimeout(()=>{hallway();$('load').classList.add('out')},450)};
-$('fc-dframe').addEventListener('click',()=>{if(!ready){pendingEnter=true;return}doEnter()});
+$('fc-dframe').addEventListener('click',doEnter);
 const fontsP=document.fonts?Promise.race([Promise.all([document.fonts.load('700 40px Caveat'),document.fonts.load('500 40px Caveat'),document.fonts.load('600 20px "Inter Tight"')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
 const muralP=new Promise(res=>new T.TextureLoader().load('mural.webp',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=8;res(t)},undefined,()=>res(tex(8,8,g=>{g.fillStyle='#fafafa';g.fillRect(0,0,8,8)}))));
-Promise.all([muralP,fontsP]).then(([m])=>{try{build(m)}catch(e){console.error('build error:',e)}ready=true;$('fc-dframe').classList.add('ready');loop();if(pendingEnter)doEnter()});
+loop();
+Promise.all([muralP,fontsP]).then(([m])=>{try{build(m)}catch(e){console.error('build error:',e)}$('fc-dframe').classList.add('ready')});
 }
 }
 </script>
