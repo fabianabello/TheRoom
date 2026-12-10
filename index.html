@@ -560,7 +560,7 @@ const drawFabi=(g,ph,seated)=>{g.clearRect(0,0,CW,CH);
  g.restore()};
 
 const SEAT={x:2.3,z:-.95,ry:Math.PI+.25};
-const UPP=2.2/CH;
+const UPP=3.8/CH;
 const fb={s:null,sh:null,path:[[4.95,-4.95],[4.9,-4.0],[2.6,-3.6],[.3,-3.1],[-1.1,-.2],[-4.6,-.3],[1.1,-.3],[-3.0,2.3],[1.2,3.35],[3.6,1.3],[2.4,-.45]],seg:0,u:0,state:'wait',wait:0,ph:0};
 const wcv=document.createElement('canvas');wcv.width=CW;wcv.height=CH;const wg=wcv.getContext('2d');
 const wtex=new T.CanvasTexture(wcv);wtex.encoding=T.sRGBEncoding;
@@ -641,7 +641,7 @@ const drawLaura=(g)=>{g.clearRect(0,0,200,420);
  drawLaura(lg);
  const ltex=new T.CanvasTexture(lcv);ltex.encoding=T.sRGBEncoding;
  const lsp=new T.Sprite(new T.SpriteMaterial({map:ltex,transparent:true,alphaTest:.1}));
- const LUP=2.2/420;lsp.center.set(.5,0);lsp.scale.set(200*LUP,420*LUP,1);
+ const LUP=3.8/420;lsp.center.set(.5,0);lsp.scale.set(200*LUP,420*LUP,1);
  lsp.position.set(-2.4,.46,-2.1);scene.add(lsp);
  const ltag=document.createElement('button');ltag.className='name3d';ltag.textContent='Laura';ltag.setAttribute('aria-label','Laura');document.body.appendChild(ltag);
  const lv=new T.Vector3();
@@ -657,7 +657,7 @@ const DOOR={x:4.95,z:-4.97,leaf:null,open:0};
  g.position.set(DOOR.x,0,DOOR.z);scene.add(g)}
 
 const st={t:new T.Vector3(-.3,1.1,-.6),r:20,th:.72,ph:1.02};
-HOME.t=st.t.clone();HOME.r=12.8;goal.t=HOME.t.clone();goal.r=HOME.r;
+HOME.t=st.t.clone();HOME.r=9;goal.t=HOME.t.clone();goal.r=HOME.r;
 const g2={th:.72,ph:1.02};
 if(still)st.r=HOME.r;const holdR=()=>{if(!entered&&!still)st.r=22};
 let W=0,H=0,off=0;
@@ -691,7 +691,7 @@ const loop=()=>{
  const sheet=W<=640,dOff=open?(sheet?H*.68:Math.min(460,W)):0;
  off+=(dOff-off)*k;
  holdR();
- st.t.lerp(goal.t,k);if(st.t.distanceTo(goal.t)<.001)st.t.copy(goal.t);const dr=goal.r-st.r;st.r+=Math.abs(dr)<.005?dr:dr*Math.min(1,k*5);const snap=v=>Math.abs(v)<.0005?0:v;st.th+=snap(g2.th-st.th)*k;st.ph+=snap(g2.ph-st.ph)*k;
+ st.t.lerp(goal.t,k);if(st.t.distanceTo(goal.t)<.001)st.t.copy(goal.t);const dr=goal.r-st.r;st.r+=Math.abs(dr)<.005?dr:dr*Math.min(1,k*12);const snap=v=>Math.abs(v)<.0005?0:v;st.th+=snap(g2.th-st.th)*k;st.ph+=snap(g2.ph-st.ph)*k;
  const rr=st.r*(W<H?1.15:1);
  cam.position.set(st.t.x+rr*Math.sin(st.ph)*Math.sin(st.th),st.t.y+rr*Math.cos(st.ph),st.t.z+rr*Math.sin(st.ph)*Math.cos(st.th));
  cam.lookAt(st.t);
